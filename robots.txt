@@ -1,0 +1,5 @@
+# robots.txt is a crawling hint, not access control. Nothing private lives on this site.
+User-agent: *
+Allow: /
+
+Sitemap: https://obsidian-developers.vercel.app/sitemap.xml

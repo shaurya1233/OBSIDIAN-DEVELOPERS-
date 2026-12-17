@@ -1,0 +1,21 @@
+# Obsidian Developers
+
+> Obsidian Developers is an engineering studio in Lucknow, Uttar Pradesh, India, building AI products, secure applications, full-stack platforms and cinematic web experiences. Founder and CEO: Shaurya Mittal.
+
+This file is an experimental, human-readable guide. It is not a ranking factor and does not guarantee inclusion in any AI system.
+
+## Main pages
+- [Services](https://obsidian-developers.vercel.app/services/): 14 disciplines and 164 services
+- [Industries](https://obsidian-developers.vercel.app/industries/): sectors served
+- [Technologies](https://obsidian-developers.vercel.app/technologies/): tools and stack
+- [Projects](https://obsidian-developers.vercel.app/projects/): independent builds, 2024 to 2026
+- [About](https://obsidian-developers.vercel.app/about/)
+- [Founder](https://obsidian-developers.vercel.app/founder/)
+- [FAQ](https://obsidian-developers.vercel.app/faq/)
+- [Contact](https://obsidian-developers.vercel.app/contact/)
+- [All pages](https://obsidian-developers.vercel.app/sitemap/)
+
+## Facts
+- Name: Obsidian Developers
+- Location: MD 1, Kanpur Road, Sector G, LDA Colony, Lucknow 226012, Uttar Pradesh, India
+- Email: mittalshaurya66@gmail.com

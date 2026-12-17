@@ -1,0 +1,14 @@
+{
+  "name": "obsidian-developers-site",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Obsidian Developers website: single-file SPA plus crawlable static pages, sitemap and SEO tooling.",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "generate": "python3 scripts/generate-static-pages.py",
+    "sitemap": "node scripts/sitemap-generator.js",
+    "audit": "node scripts/seo-audit.js",
+    "test": "node --test tests/seo.test.js",
+    "build": "npm run generate && npm run sitemap && npm run audit"
+  }
+}

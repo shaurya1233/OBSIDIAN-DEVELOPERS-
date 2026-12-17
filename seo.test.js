@@ -1,0 +1,11 @@
+'use strict';
+const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path'), cp = require('child_process');
+const ROOT = path.resolve(__dirname, '..');
+const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
+test('seo audit reports no errors', () => { const r = cp.spawnSync('node', ['scripts/seo-audit.js'], { cwd: ROOT, encoding: 'utf8' }); assert.strictEqual(r.status, 0, r.stdout); });
+test('robots.txt allows crawling and names the sitemap', () => { const t = read('robots.txt'); assert.match(t, /User-agent: \*/); assert.match(t, /Allow: \//); assert.doesNotMatch(t, /Disallow: \/\s*$/m); assert.match(t, /Sitemap: https:\/\/obsidian-developers\.vercel\.app\/sitemap\.xml/); });
+test('sitemap is well-formed and has absolute canonical URLs only', () => { const t = read('sitemap.xml'); const locs = [...t.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]); assert.ok(locs.length > 100); assert.strictEqual(new Set(locs).size, locs.length); locs.forEach(l => assert.match(l, /^https:\/\/obsidian-developers\.vercel\.app\/([a-z0-9-]+\/)*$/)); assert.doesNotMatch(t, /404/); });
+test('homepage keeps its app, data and existing structured data', () => { const t = read('index.html'); ['const D={', 'function render()', 'V.contact=', 'V.book=', '<main id="app"', 'ProfessionalService', 'OfferCatalog'].forEach(s => assert.ok(t.includes(s), 'missing ' + s)); });
+test('homepage JSON-LD parses and has no fabricated ratings', () => { const m = read('index.html').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/); const j = JSON.parse(m[1]); assert.ok(j['@graph'].length >= 4); assert.doesNotMatch(m[1], /aggregateRating|"review"/); });
+test('security headers are configured in vercel.json', () => { const h = JSON.parse(read('vercel.json')).headers[0].headers.map(x => x.key); ['Content-Security-Policy', 'Strict-Transport-Security', 'X-Content-Type-Options', 'Referrer-Policy', 'Permissions-Policy'].forEach(k => assert.ok(h.includes(k), k)); });
+test('no secrets committed', () => { const bad = /(api[_-]?key|secret|password|BEGIN (RSA )?PRIVATE KEY)\s*[:=]\s*["'][^"']{8,}/i; ['index.html', 'vercel.json', 'package.json'].forEach(f => assert.doesNotMatch(read(f), bad, f)); });
